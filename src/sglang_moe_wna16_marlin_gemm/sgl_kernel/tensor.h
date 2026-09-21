@@ -191,10 +191,19 @@ namespace host
     return os;
   }
 
-  inline std::ostream &operator<<(std::ostream &os, details::PrintableDevice pd)
+   namespace details
   {
-    return os << pd.device;
+    inline std::ostream &operator<<(
+        std::ostream &os,
+        PrintableDevice pd)
+    {
+      return host::operator<<(os, pd.device);
+    }
   }
+  // inline std::ostream &operator<<(std::ostream &os, details::PrintableDevice pd)
+  // {
+  //   return os << pd.device;
+  // }
 
   template <typename T>
   inline std::ostream &operator<<(std::ostream &os, const details::PrintAbleSpan<T> &span)
