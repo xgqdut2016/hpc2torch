@@ -55,6 +55,15 @@ endif()
 message(STATUS "✅ DLPack include: ${DLPACK_INCLUDE}")
 include_directories(${DLPACK_INCLUDE})
 
+# 优先从环境变量 CUDA_HOME 获取nvcc，兼容服务器环境
+if(NOT CMAKE_CUDA_COMPILER)
+    if(DEFINED ENV{CUDA_HOME})
+        set(nvcc_candidate "$ENV{CUDA_HOME}/bin/nvcc")
+        if(EXISTS ${nvcc_candidate})
+            set(CMAKE_CUDA_COMPILER ${nvcc_candidate} CACHE FILEPATH "nvcc from CUDA_HOME")
+        endif()
+     endif()
+endif()
 add_definitions(-DENABLE_NVIDIA_API -DUSE_CUDA=1)
 enable_language(CUDA)
 
